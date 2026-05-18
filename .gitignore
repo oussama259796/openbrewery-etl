@@ -1,0 +1,31 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# البيانات الحساسة
+.env
+
+# Logs
+*.log
+logs/
+
+# البيانات
+*.json
+*.csv
+
+# uv
+uv.lock
+.python-version
+
+# VS Code
+.vscode/
+
+# Docker
+postgres_data/

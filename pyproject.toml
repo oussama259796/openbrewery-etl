@@ -1,0 +1,13 @@
+[project]
+name = "openbrewery-etl"
+version = "0.1.0"
+description = "ETL pipeline that extracts brewery data from Open Brewery DB API and loads it into PostgreSQL using bulk COPY"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "dotenv>=0.9.9",
+    "pandas>=3.0.3",
+    "psycopg2-binary>=2.9.12",
+    "requests>=2.34.2",
+    "sqlalchemy>=2.0.49",
+]
