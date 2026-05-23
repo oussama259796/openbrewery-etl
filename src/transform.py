@@ -4,19 +4,23 @@ import json
 
 logger = logging.getLogger(__name__)
 
-def transform_data_breweries(raw_data):
+def transform_data_breweries(page_data):
     all_data_breweries=[]
     try:
-        if isinstance(raw_data, str):
-            data_json=json.loads(raw_data)
-        elif isinstance(raw_data, (list, dict)):
-            data_json = raw_data
+        if isinstance(page_data, str):
+            data_json=json.loads(page_data)
+        else:
+            data_json = page_data
+        
+        if isinstance(data_json, list):
+            breweries = data_json
+
+        elif isinstance(data_json, dict):
+            breweries = data_json.get("data", [])
         else:
             logger.error("Unsupported data type, unable to process")
             return pd.DataFrame()
         
-        breweries = data_json if isinstance(data_json, list) else [data_json]
-
         for brewery in breweries:
             if not isinstance(brewery, dict):
                 continue

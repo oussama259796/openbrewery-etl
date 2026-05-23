@@ -13,15 +13,18 @@ def main():
         db_engine = get_engine()
 
         raw_data = fetch_data()
-        if fetch_data:
-            df = transform_data_breweries(raw_data)
+        
+        for page_number, current_page in enumerate(raw_data, start=1):
+            
+
+            df = transform_data_breweries(current_page)
             if not df.empty:
                 load_to_db(df,db_engine)
                 logging.info("Done! Check your DB and Log files.")
             else:
                 logging.warning("Transform stage resulted in an empty DataFrame.")
         else:
-            logging.error("No data fetched from the source (Raw data is empty).")
+            logging.warning("No data fetched from the source (Raw data is empty).")
     except Exception as e:
         logging.error(f"ETL Pipeline failed during execution: {e}")
     
